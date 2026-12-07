@@ -1,17 +1,47 @@
-# Baut bei einem Versions-Tag (z. B. v1.0.1) die Pakete, erstellt ein GitHub-Release
+# Veröffentlicht automatisch, sobald die Version in package.json steigt:
+# testet, baut .deb und AppImage, erstellt das GitHub-Release (inkl. Tag)
 # und aktualisiert die signierte APT-Paketquelle auf GitHub Pages.
 #
-# Einmalig einrichten (siehe README, Abschnitt „Veröffentlichen“):
+# Einmalig einrichten (siehe README):
 #   Secrets: APT_GPG_PRIVATE_KEY (ASCII-armored), APT_GPG_PASSPHRASE
 #   Pages: Quelle = Branch gh-pages
 name: Release
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: ['package.json', '.github/workflows/release.yml']
+  workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: release
+  cancel-in-progress: false
 jobs:
+  check:
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      release: ${{ steps.v.outputs.release }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: v
+        name: Gibt es diese Version schon?
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Version $version ist bereits veröffentlicht – nichts zu tun."
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Neue Version $version – wird veröffentlicht."
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: check
+    if: needs.check.outputs.release == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -21,13 +51,16 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - name: Version im Tag und in package.json muss übereinstimmen
-        run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
       - run: npx electron-builder --linux deb AppImage --publish never
+      - name: Sicherheitsschalter (Fuses) im Paket prüfen
+        run: npx @electron/fuses read --app dist/linux-unpacked/tuxlens | tee fuses.txt && grep -q "EnableCookieEncryption is Enabled" fuses.txt && grep -q "RunAsNode is Disabled" fuses.txt
       - name: Prüfsummen
         run: cd dist && sha256sum *.deb *.AppImage > SHA256SUMS
       - uses: softprops/action-gh-release@v3
         with:
+          tag_name: v${{ needs.check.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          name: Tuxlens ${{ needs.check.outputs.version }}
           files: |
             dist/*.deb
             dist/*.AppImage
@@ -53,7 +86,11 @@ jobs:
           name: deb
           path: incoming
       - name: GPG-Schlüssel importieren
-        run: echo "${{ secrets.APT_GPG_PRIVATE_KEY }}" | gpg --batch --import
+        env:
+          KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+        run: |
+          test -n "$KEY" || { echo "::error::Secret APT_GPG_PRIVATE_KEY fehlt"; exit 1; }
+          echo "$KEY" | gpg --batch --import
       - name: Paketquelle bauen
         env:
           GPG_PASSPHRASE: ${{ secrets.APT_GPG_PASSPHRASE }}
@@ -62,11 +99,12 @@ jobs:
           mkdir -p pages/apt
           cp incoming/*.deb pages/apt/
           bash scripts/build-apt-repo.sh pages/apt
+          touch pages/.nojekyll
       - name: Veröffentlichen
         run: |
           cd pages
-          git init -q 2>/dev/null || true
+          [ -d .git ] || git init -q
           git checkout -q -B gh-pages
           git add -A
-          git -c user.name="Tuxlens Release" -c user.email="actions@users.noreply.github.com" commit -qm "APT: ${GITHUB_REF_NAME}" || exit 0
+          git -c user.name="Tuxlens Release" -c user.email="actions@users.noreply.github.com" commit -qm "APT: v${{ needs.check.outputs.version }}" || exit 0
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages

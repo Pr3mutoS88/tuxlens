@@ -170,9 +170,10 @@ Einstellungen → Automatisierung → Updates automatisch anwenden*.
 
 ## Neue Version veröffentlichen
 
-1. Version in `package.json` und Release-Eintrag in `flatpak/io.github.tuxlens.Tuxlens.metainfo.xml` erhöhen, committen.
-2. Tag setzen und hochladen, z. B. `git tag v1.0.3 && git push origin main --tags`.
-3. GitHub Actions testet, baut .deb und AppImage, erstellt das Release und aktualisiert die Paketquelle (Branch `gh-pages`).
+1. Version in `package.json` und Release-Eintrag in `flatpak/io.github.tuxlens.Tuxlens.metainfo.xml` erhöhen.
+2. Committen und auf `main` hochladen.
+3. GitHub Actions erkennt die neue Version, testet, baut .deb und AppImage, prüft die Sicherheitsschalter,
+   erstellt Release und Tag und aktualisiert die Paketquelle (Branch `gh-pages`). Gleiche Version = kein neues Release.
 
 Einmalige Einrichtung im Repository:
 - Signierschlüssel als Secrets `APT_GPG_PRIVATE_KEY` und `APT_GPG_PASSPHRASE` (*Settings → Secrets and variables → Actions*)
