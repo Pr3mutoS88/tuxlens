@@ -1,0 +1,127 @@
+{
+  "name": "tuxlens",
+  "version": "1.0.2",
+  "description": "Inoffizieller Desktop-Client für Instagram unter Linux. Copyright © 2026 Maximilian Baumbach",
+  "main": "src/main.js",
+  "desktopName": "tuxlens.desktop",
+  "homepage": "https://github.com/Pr3mutoS88/tuxlens",
+  "author": {
+    "name": "Maximilian Baumbach",
+    "email": "Pr3mutoS88@users.noreply.github.com"
+  },
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check src/main.js && node --check src/preload.js",
+    "build": "electron-builder --linux",
+    "build:deb": "electron-builder --linux deb",
+    "build:appimage": "electron-builder --linux AppImage",
+    "build:dir": "electron-builder --linux dir",
+    "build:flatpak": "electron-builder --linux dir && flatpak-builder --user --install --force-clean build-dir flatpak/io.github.tuxlens.Tuxlens.yml",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "io.github.tuxlens.Tuxlens",
+    "productName": "Tuxlens",
+    "executableName": "tuxlens",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "LICENSE"
+    ],
+    "asarUnpack": [
+      "assets/**"
+    ],
+    "linux": {
+      "target": [
+        "deb",
+        "AppImage"
+      ],
+      "category": "Network",
+      "icon": "assets/icons",
+      "maintainer": "Maximilian Baumbach <Pr3mutoS88@users.noreply.github.com>",
+      "synopsis": "Inoffizieller Desktop-Client für Instagram",
+      "executableArgs": [
+        "--ozone-platform-hint=auto"
+      ],
+      "desktop": {
+        "entry": {
+          "Name": "Tuxlens",
+          "Comment": "Inoffizieller Desktop-Client für Instagram – © 2026 Maximilian Baumbach",
+          "GenericName": "Desktop-Client für Instagram",
+          "Keywords": "instagram;social;chat;",
+          "StartupWMClass": "Tuxlens",
+          "Actions": "Messages;Settings;"
+        },
+        "desktopActions": {
+          "Settings": {
+            "Name": "Einstellungen",
+            "Exec": "/opt/Tuxlens/tuxlens --settings"
+          },
+          "Messages": {
+            "Name": "Direktnachrichten",
+            "Exec": "/opt/Tuxlens/tuxlens --inbox"
+          }
+        }
+      },
+      "vendor": "Maximilian Baumbach"
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0",
+        "libayatana-appindicator3-1 | libappindicator3-1"
+      ],
+      "packageCategory": "net",
+      "fpm": [
+        "--replaces",
+        "instadesk",
+        "--conflicts",
+        "instadesk",
+        "LICENSE=/usr/share/doc/tuxlens/copyright",
+        "flatpak/io.github.tuxlens.Tuxlens.metainfo.xml=/usr/share/metainfo/io.github.tuxlens.Tuxlens.metainfo.xml"
+      ]
+    },
+    "publish": null,
+    "copyright": "Copyright © 2026 Maximilian Baumbach",
+    "extraFiles": [
+      {
+        "from": "LICENSE",
+        "to": "LICENSE"
+      }
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "grantFileProtocolExtraPrivileges": false
+    }
+  },
+  "overrides": {
+    "tar": "^8.1.4",
+    "rimraf": "^6.1.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Pr3mutoS88/tuxlens.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Pr3mutoS88/tuxlens/issues"
+  }
+}

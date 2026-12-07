@@ -1,0 +1,48 @@
+# Flatpak-Manifest für Tuxlens
+# Copyright © 2026 Maximilian Baumbach – MIT-Lizenz
+#
+# Baut aus dem fertigen Electron-Build (dist/linux-unpacked). Vorher im Projektordner:
+#   npm install && npx electron-builder --linux dir
+# Dann:
+#   flatpak-builder --user --install --force-clean build-dir flatpak/io.github.tuxlens.Tuxlens.yml
+app-id: io.github.tuxlens.Tuxlens
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: '24.08'
+command: tuxlens
+separate-locales: false
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio          # Ton für Reels und Sprachnachrichten
+  - --device=dri                 # Grafikbeschleunigung
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher   # Tray-Symbol
+  - --filesystem=xdg-download    # „Bild speichern unter …“
+  - --env=ELECTRON_OZONE_PLATFORM_HINT=auto
+modules:
+  - name: tuxlens
+    buildsystem: simple
+    build-commands:
+      - cp -a linux-unpacked /app/tuxlens
+      - install -Dm755 tuxlens.sh /app/bin/tuxlens
+      - install -Dm644 io.github.tuxlens.Tuxlens.desktop /app/share/applications/io.github.tuxlens.Tuxlens.desktop
+      - install -Dm644 io.github.tuxlens.Tuxlens.metainfo.xml /app/share/metainfo/io.github.tuxlens.Tuxlens.metainfo.xml
+      - for s in 16 24 32 48 64 128 256 512; do install -Dm644 icons/${s}x${s}.png /app/share/icons/hicolor/${s}x${s}/apps/io.github.tuxlens.Tuxlens.png; done
+    sources:
+      - type: dir
+        path: ../dist/linux-unpacked
+        dest: linux-unpacked
+      - type: dir
+        path: ../assets/icons
+        dest: icons
+      - type: file
+        path: tuxlens.sh
+      - type: file
+        path: io.github.tuxlens.Tuxlens.desktop
+      - type: file
+        path: io.github.tuxlens.Tuxlens.metainfo.xml

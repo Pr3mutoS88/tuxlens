@@ -1,0 +1,65 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f6f8;
+  --card: #ffffff;
+  --text: #1c1c1e;
+  --muted: #6b6b72;
+  --line: #e2e2e6;
+  --accent: #e8573d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1b1f;
+    --card: #26262b;
+    --text: #ececf0;
+    --muted: #9a9aa3;
+    --line: #38383f;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 14px/1.45 system-ui, "Cantarell", "Ubuntu", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+header {
+  display: flex; gap: 12px; align-items: center;
+  padding: 18px 22px 8px;
+}
+h1 { font-size: 20px; margin: 0; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 8px; }
+main { padding: 8px 22px; display: grid; gap: 14px; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.row { display: flex; gap: 8px; align-items: center; padding: 4px 0; }
+.indent { padding-left: 26px; }
+.muted { color: var(--muted); font-size: 12.5px; margin: 2px 0 6px; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 8px 0; }
+input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+input[type="text"], input[type="time"], select {
+  font: inherit; color: inherit; background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px;
+}
+input[type="text"] { min-width: 200px; }
+label.row select, label.row input[type="text"] { margin-left: auto; }
+button {
+  font: inherit; color: inherit; background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 5px 12px; cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+button.danger:hover { border-color: #d33; color: #d33; }
+ul { list-style: none; margin: 0 0 10px; padding: 0; }
+li { display: flex; gap: 8px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--line); }
+li:last-child { border-bottom: 0; }
+li input { flex: 1; }
+.ok { color: #2e9d57; }
+.err { color: #d33; }
+table { border-collapse: collapse; margin-top: 6px; font-size: 13px; }
+td { padding: 2px 14px 2px 0; }
+footer { padding: 6px 22px 18px; }
+input[type="checkbox"] { flex-shrink: 0; }
+#pause-status:empty { display: none; }
+button:disabled { opacity: .45; cursor: default; border-color: var(--line) !important; color: inherit !important; }
+.row.wrap { flex-wrap: wrap; }
+p.row { margin: 2px 0 6px; }
+summary { cursor: pointer; }

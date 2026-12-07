@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Name=Tuxlens
+GenericName=Desktop-Client für Instagram
+Comment=Inoffizieller Desktop-Client für Instagram unter Linux
+Exec=tuxlens %U
+Icon=io.github.tuxlens.Tuxlens
+Terminal=false
+Categories=Network;InstantMessaging;
+Keywords=instagram;social;chat;
+StartupWMClass=Tuxlens
+Actions=Messages;Settings;
+
+[Desktop Action Settings]
+Name=Einstellungen
+Exec=tuxlens --settings
+
+[Desktop Action Messages]
+Name=Direktnachrichten
+Exec=tuxlens --inbox

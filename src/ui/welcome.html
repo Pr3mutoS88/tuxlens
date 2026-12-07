@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
+  <title>Tuxlens</title>
+  <link rel="stylesheet" href="settings.css">
+  <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+  <div class="hero">
+    <img src="assets/icons/128x128.png" alt="" width="96" height="96">
+    <h1 data-i18n="welcome.title"></h1>
+    <p class="muted" data-i18n="welcome.intro"></p>
+  </div>
+  <main>
+    <section class="tip"><h3 data-i18n="welcome.trayTitle"></h3><p data-i18n="welcome.trayText"></p></section>
+    <section class="tip" id="hotkey-tip"><h3 data-i18n="welcome.hotkeyTitle"></h3><p id="hotkey-text"></p></section>
+    <section class="tip"><h3 data-i18n="welcome.notifyTitle"></h3><p data-i18n="welcome.notifyText"></p></section>
+    <section class="tip privacy"><h3 data-i18n="welcome.privacyTitle"></h3><p data-i18n="welcome.privacyText"></p>
+      <p class="err" id="keyring-warn" hidden data-i18n="welcome.keyringWarn"></p></section>
+  </main>
+  <div class="actions">
+    <button id="settings" type="button" data-i18n="welcome.settings"></button>
+    <button id="start" type="button" class="primary" data-i18n="welcome.start"></button>
+  </div>
+  <script src="welcome.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "packageRules": [
+    {
+      "matchPackageNames": ["electron"],
+      "groupName": "electron",
+      "schedule": ["at any time"],
+      "automerge": false,
+      "labels": ["electron-update"]
+    }
+  ]
+}

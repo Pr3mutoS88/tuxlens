@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
+  <title>Tuxlens</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <header>
+    <img src="assets/icons/64x64.png" alt="" width="40" height="40">
+    <div>
+      <h1 data-i18n="set.title"></h1>
+      <p class="muted" id="version"></p>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2 data-i18n="set.notify"></h2>
+      <p class="muted" data-i18n="set.notifyHint"></p>
+      <label class="row"><input type="checkbox" data-path="notify.dm"> <span data-i18n="set.dm"></span></label>
+      <label class="row"><input type="checkbox" data-path="notify.comment"> <span data-i18n="set.comment"></span></label>
+      <label class="row"><input type="checkbox" data-path="notify.like"> <span data-i18n="set.like"></span></label>
+      <label class="row"><input type="checkbox" data-path="notify.follow"> <span data-i18n="set.follow"></span></label>
+      <label class="row"><input type="checkbox" data-path="notify.other"> <span data-i18n="set.other"></span></label>
+      <label class="row"><input type="checkbox" data-path="notify.fallback"> <span data-i18n="set.fallback"></span></label>
+      <hr>
+      <label class="row"><input type="checkbox" data-path="notify.preview"> <span data-i18n="set.preview"></span></label>
+      <label class="row"><input type="checkbox" data-path="notify.sound"> <span data-i18n="set.sound"></span></label>
+    </section>
+
+    <section>
+      <h2 data-i18n="set.quiet"></h2>
+      <label class="row"><input type="checkbox" data-path="dnd.enabled"> <span data-i18n="set.quietEnable"></span></label>
+      <div class="row indent">
+        <input type="time" data-path="dnd.from"> <span data-i18n="set.and"></span>
+        <input type="time" data-path="dnd.to"> <span data-i18n="set.oclock"></span>
+      </div>
+      <p class="muted" id="pause-status"></p>
+    </section>
+
+    <section>
+      <h2 data-i18n="set.look"></h2>
+      <label class="row"><span data-i18n="set.theme"></span>
+        <select data-path="theme">
+          <option value="system" data-i18n="tray.themeSystem"></option>
+          <option value="light" data-i18n="tray.themeLight"></option>
+          <option value="dark" data-i18n="tray.themeDark"></option>
+        </select>
+      </label>
+      <p class="muted indent" data-i18n="set.themeHint"></p>
+      <label class="row"><span data-i18n="set.language"></span>
+        <select data-path="language">
+          <option value="auto" data-i18n="set.langAuto"></option>
+          <option value="de">Deutsch</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+      <label class="row"><input type="checkbox" data-path="focusMode"> <span data-i18n="set.focus"></span></label>
+      <label class="row"><input type="checkbox" data-path="messenger.alwaysOnTop"> <span data-i18n="set.onTop"></span></label>
+    </section>
+
+    <section>
+      <h2 data-i18n="set.privacy"></h2>
+      <p class="row" id="encryption"></p>
+      <p class="muted" data-i18n="set.privacyText"></p>
+      <label class="row"><input type="checkbox" data-path="privacy.spellcheck"> <span data-i18n="set.spellcheck"></span></label>
+      <label class="row"><input type="checkbox" data-path="privacy.devtools"> <span data-i18n="set.devtools"></span></label>
+      <div class="row"><button id="wipe" type="button" class="danger" data-i18n="set.wipe"></button></div>
+    </section>
+
+    <section>
+      <h2 data-i18n="set.keys"></h2>
+      <label class="row"><input type="checkbox" data-path="hotkey.enabled"> <span data-i18n="set.hotkey"></span></label>
+      <div class="row indent">
+        <input type="text" data-path="hotkey.accelerator" placeholder="Super+I" spellcheck="false">
+        <span id="hotkey-status" class="muted"></span>
+      </div>
+      <p class="muted indent" data-i18n="set.hotkeyExamples"></p>
+      <details class="indent">
+        <summary data-i18n="set.windowKeys"></summary>
+        <table>
+          <tr><td>Ctrl+1 / 2 / 3 / 4</td><td data-i18n="set.k.nav"></td></tr>
+          <tr><td>Ctrl+M</td><td data-i18n="set.k.messenger"></td></tr>
+          <tr><td>Ctrl+,</td><td data-i18n="set.k.settings"></td></tr>
+          <tr><td>Ctrl+Plus / Minus / 0</td><td data-i18n="set.k.zoom"></td></tr>
+          <tr><td>Ctrl+R</td><td data-i18n="set.k.reload"></td></tr>
+          <tr><td>Ctrl+H</td><td data-i18n="set.k.about"></td></tr>
+          <tr><td>Ctrl+Q</td><td data-i18n="set.k.quit"></td></tr>
+        </table>
+      </details>
+    </section>
+
+    <section>
+      <h2 data-i18n="set.accounts"></h2>
+      <p class="muted" data-i18n="set.accountsHint"></p>
+      <ul id="accounts"></ul>
+      <div class="row"><button id="add-account" type="button" data-i18n="set.addAccount"></button></div>
+      <label class="row"><input type="checkbox" data-path="sleepInactive"> <span data-i18n="set.sleep"></span></label>
+    </section>
+
+    <section>
+      <h2 data-i18n="set.system"></h2>
+      <label class="row"><input type="checkbox" id="autostart"> <span data-i18n="set.autostart"></span></label>
+      <hr>
+      <div class="row wrap">
+        <button id="export" type="button" data-i18n="set.export"></button>
+        <button id="import" type="button" data-i18n="set.import"></button>
+        <button id="reset" type="button" data-i18n="set.reset"></button>
+        <span id="backup-status" class="muted"></span>
+      </div>
+      <p class="muted" data-i18n="set.backupHint"></p>
+      <hr>
+      <div class="row wrap">
+        <button id="diagnose" type="button" data-i18n="set.diagnose"></button>
+        <button id="logs" type="button" data-i18n="set.openLogs"></button>
+        <span id="diagnose-status" class="muted"></span>
+      </div>
+      <p class="muted" data-i18n="set.diagnoseHint"></p>
+    </section>
+
+    <section>
+      <h2 data-i18n="set.updates"></h2>
+      <label class="row"><input type="checkbox" data-path="updates.enabled"> <span data-i18n="set.updatesDaily"></span></label>
+      <label class="row"><span data-i18n="set.repo"></span>
+        <input type="text" data-path="updates.repo" placeholder="Pr3mutoS88/tuxlens" spellcheck="false">
+      </label>
+      <div class="row indent">
+        <button id="check-updates" type="button" data-i18n="set.checkNow"></button>
+        <span id="update-status" class="muted"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="muted" id="copyright"></footer>
+  <script src="settings.js"></script>
+</body>
+</html>
