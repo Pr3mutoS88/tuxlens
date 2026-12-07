@@ -1,0 +1,21 @@
+Architectures: amd64
+Date: Mon, 07 Dec 2026 17:20:41 +0000
+Label: Tuxlens
+Origin: Tuxlens
+Suite: stable
+MD5Sum:
+ e98b7c26d0ea64055442eaeaee1f8bdc              866 Packages
+ 55896e54b44f669b74482ee28a96447f              556 Packages.gz
+ f148af63c54e74e4ce55bc868bdbc83e              104 Release
+SHA1:
+ 0a05a1d90417b45466ecb27fa24d0c85f33ffa1d              866 Packages
+ fff6bd64a65c98d9b8ee2924ad7f6c1997d245dc              556 Packages.gz
+ 030b160701ceaa6e38ff6d5cd214fceeb8e2b5a2              104 Release
+SHA256:
+ 77e1c445682073ee2f56a8575b85961c0846a76bbb58e67012d04e0649e5427a              866 Packages
+ 55c586cc7f32511cb8c5594e10f64ab6e353b150e8ee0d9c2ba88db303504348              556 Packages.gz
+ 323efd1d05fcbb252eba15f256b2763de4b4bd82d6f805dabdfe5ee34e5ba886              104 Release
+SHA512:
+ 76d9646599e83e27233873a9fe5a5094af0a690c568e0edf5f31206d00d589e5dc98050efc31a93bb616cf1271ad8be28fa3ff3e45e1dec578c45ada26c0b0c7              866 Packages
+ a4c527347b11885cf195a517188ff3c008b69c945905535d60a090964d923c247f3f84a08837054302161fcaf2cdfa2f091024d397f7edf272fe6eee19990457              556 Packages.gz
+ 318ff44aa4e8822430dbf2f58e6768340c27011dd2fdae7e07b19480bf36a3c08cc7d727f51837871ccee733fdab6e8f733e1316899a3d79fc4942ab84277d47              104 Release

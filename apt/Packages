@@ -1,0 +1,22 @@
+Package: tuxlens
+Version: 1.0.2
+Architecture: amd64
+Maintainer: Maximilian Baumbach <Pr3mutoS88@users.noreply.github.com>
+Installed-Size: 283107
+Depends: libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0, libayatana-appindicator3-1 | libappindicator3-1
+Recommends: libappindicator3-1
+Conflicts: instadesk
+Replaces: instadesk
+Filename: ./tuxlens_1.0.2_amd64.deb
+Size: 103082372
+MD5sum: ca848b75d23f99ee77b46ab624e8e660
+SHA1: 697be5bd3157478f2e6d001d41c3f038872ddb59
+SHA256: 226ac9c1e2a9186be89687c484b91d12a3d41823842f00388ed8b586ef14489b
+Section: net
+Priority: optional
+Homepage: https://github.com/Pr3mutoS88/tuxlens
+Description: Inoffizieller Desktop-Client für Instagram
+  Inoffizieller Desktop-Client für Instagram unter Linux. Copyright © 2026 Maximilian Baumbach
+License: MIT
+Vendor: Maximilian Baumbach
+
