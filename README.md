@@ -157,16 +157,18 @@ stattdessen Tuxlens in den Startprogrammen des Systems eintragen.
 
 ## Automatische Updates auf allen PCs
 
-Neue Versionen werden über eine signierte Paketquelle auf GitHub Pages verteilt. Einmal pro PC einbinden:
+Produktseite: https://pr3mutos88.github.io/tuxlens/
+
+Einmal pro PC im Terminal – das Skript prüft den Fingerprint des Signierschlüssels, bindet die Paketquelle ein und installiert Tuxlens:
 
 ```bash
-curl -fsSL https://pr3mutos88.github.io/tuxlens/apt/tuxlens.gpg | sudo tee /usr/share/keyrings/tuxlens.gpg >/dev/null
-echo "deb [signed-by=/usr/share/keyrings/tuxlens.gpg] https://pr3mutos88.github.io/tuxlens/apt ./" | sudo tee /etc/apt/sources.list.d/tuxlens.list
-sudo apt update && sudo apt install tuxlens
+wget -qO /tmp/tuxlens-setup.sh https://pr3mutos88.github.io/tuxlens/setup.sh
+sudo bash /tmp/tuxlens-setup.sh
 ```
 
-Danach erscheinen Updates in der Aktualisierungsverwaltung. Vollautomatisch: *Aktualisierungsverwaltung → Bearbeiten →
-Einstellungen → Automatisierung → Updates automatisch anwenden*.
+Danach erscheinen Updates in der Aktualisierungsverwaltung. Ganz ohne Klick: `sudo mintupdate-automation upgrade enable`.
+
+Fingerprint des Signierschlüssels: `D9E5 DE68 011E A4A3 9EE8 DB08 9570 92A2 B53E A8F7`
 
 ## Neue Version veröffentlichen
 
@@ -202,6 +204,7 @@ src/updates.js         Update-Prüfung über GitHub Releases
 src/util.js            gemeinsame Hilfsfunktionen
 src/preload.js         Brücke zwischen Instagram-Seite und App (Notification-Hülle)
 src/ui/                Einstellungen, Willkommen, Offline-Seite
+site/                  Produktseite (Vorlage und Bilder), erzeugt von scripts/build-site.sh
 test/                  automatische Tests (npm test)
 scripts/               APT-Paketquelle bauen
 .github/workflows/     CI und Release-Automatisierung

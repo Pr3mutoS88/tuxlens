@@ -1,0 +1,40 @@
+# Aktualisiert die Produktseite auf GitHub Pages, wenn sich Seite, Bilder oder
+# Einrichtungsskript ändern – ohne neue App-Version. Die Paketquelle bleibt unverändert.
+name: Produktseite
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'scripts/build-site.sh'
+      - 'scripts/setup-apt-template.sh'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+# Nie gleichzeitig mit einem Release auf gh-pages schreiben
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  site:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: pages
+      - name: Seite erzeugen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name | sed 's/^v//')"
+          owner="${GITHUB_REPOSITORY_OWNER,,}"; repo="${GITHUB_REPOSITORY#*/}"
+          bash scripts/build-site.sh pages "https://$owner.github.io/$repo" "https://github.com/$GITHUB_REPOSITORY" "$version"
+      - name: Veröffentlichen
+        run: |
+          cd pages
+          git add -A
+          git -c user.name="Tuxlens Release" -c user.email="actions@users.noreply.github.com" commit -qm "Produktseite aktualisiert" || { echo "Keine Änderungen"; exit 0; }
+          git push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
