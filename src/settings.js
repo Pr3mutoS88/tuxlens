@@ -1,4 +1,4 @@
-// Copyright © 2026 Maximilian Baumbach – MIT-Lizenz, siehe LICENSE.
+// Copyright © 2026 Maximilian Baumbach. Alle Rechte vorbehalten.
 // Einstellungsspeicher: eine JSON-Datei im userData-Ordner, mit Standardwerten und Änderungs-Events.
 
 const { EventEmitter } = require('node:events');

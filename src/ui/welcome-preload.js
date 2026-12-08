@@ -1,4 +1,4 @@
-// Copyright © 2026 Maximilian Baumbach – MIT-Lizenz, siehe LICENSE.
+// Copyright © 2026 Maximilian Baumbach. Alle Rechte vorbehalten.
 const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('tuxlens', {
   load: () => ipcRenderer.invoke('welcome:load'),

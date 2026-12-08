@@ -8,7 +8,7 @@
     <name>Maximilian Baumbach</name>
   </developer>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>MIT</project_license>
+  <project_license>LicenseRef-proprietary</project_license>
   <description>
     <p>Tuxlens zeigt instagram.com in einem eigenen Fenster und integriert es in den Linux-Desktop.</p>
     <ul>
@@ -28,6 +28,7 @@
     <content_attribute id="social-info">moderate</content_attribute>
   </content_rating>
   <releases>
+    <release version="1.0.3" date="2026-12-08"><description><p>Ohne Open-Source-Lizenz: alle Rechte vorbehalten.</p></description></release>
     <release version="1.0.2" date="2026-12-07"><description><p>Automatische Updates über die eigene Paketquelle; Update-Hinweis auf das offizielle Repository eingestellt.</p></description></release>
     <release version="1.0.1" date="2026-12-07"><description><p>Sicherheitsupdate: Electron 45.6.1 mit Chromium 156.0.8078.129.</p></description></release>
     <release version="1.0.0" date="2026-11-12"/>

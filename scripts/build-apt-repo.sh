@@ -2,7 +2,7 @@
 # Erzeugt eine signierte, flache APT-Paketquelle aus den .deb-Dateien in einem Ordner.
 # Behält die letzten 3 Versionen. Aufruf: scripts/build-apt-repo.sh <ordner>
 # Benötigt: dpkg-scanpackages (dpkg-dev), apt-ftparchive (apt-utils), gpg mit importiertem Schlüssel.
-# Copyright © 2026 Maximilian Baumbach – MIT-Lizenz
+# Copyright © 2026 Maximilian Baumbach. Alle Rechte vorbehalten.
 set -euo pipefail
 dir="${1:?Ordner angeben}"
 cd "$dir"

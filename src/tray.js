@@ -1,4 +1,4 @@
-// Copyright © 2026 Maximilian Baumbach – MIT-Lizenz, siehe LICENSE.
+// Copyright © 2026 Maximilian Baumbach. Alle Rechte vorbehalten.
 // Tray-Symbol mit Ungelesen-Zähler und Menü.
 
 const { Tray, Menu, nativeImage } = require('electron');

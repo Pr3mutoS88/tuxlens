@@ -1,5 +1,5 @@
 # Flatpak-Manifest für Tuxlens
-# Copyright © 2026 Maximilian Baumbach – MIT-Lizenz
+# Copyright © 2026 Maximilian Baumbach. Alle Rechte vorbehalten.
 #
 # Baut aus dem fertigen Electron-Build (dist/linux-unpacked). Vorher im Projektordner:
 #   npm install && npx electron-builder --linux dir

@@ -1,4 +1,4 @@
-// Copyright © 2026 Maximilian Baumbach – MIT-Lizenz, siehe LICENSE.
+// Copyright © 2026 Maximilian Baumbach. Alle Rechte vorbehalten.
 // Tuxlens – Hauptprozess: verbindet Konten-Fenster, Tray, Benachrichtigungen,
 // Einstellungen, globales Tastenkürzel, Update-Hinweis und Datenschutz.
 

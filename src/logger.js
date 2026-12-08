@@ -1,4 +1,4 @@
-// Copyright © 2026 Maximilian Baumbach – MIT-Lizenz, siehe LICENSE.
+// Copyright © 2026 Maximilian Baumbach. Alle Rechte vorbehalten.
 // Protokolldatei für die Fehlersuche. Datenschutz: Es werden nur technische Ereignisse
 // geschrieben – niemals Nachrichteninhalte, Cookies oder vollständige URLs (siehe redact()).
 // Die Datei ist nur für dich lesbar (0600) und wird bei 1 MB rotiert.

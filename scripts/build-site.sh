@@ -2,7 +2,7 @@
 # Erzeugt Produktseite und Einrichtungsskript im GitHub-Pages-Ordner.
 # Aufruf: scripts/build-site.sh <pages-ordner> <basis-url> <repo-url> <version>
 # Erwartet <pages-ordner>/apt/tuxlens.gpg (öffentlicher Schlüssel der Paketquelle).
-# Copyright © 2026 Maximilian Baumbach – MIT-Lizenz
+# Copyright © 2026 Maximilian Baumbach. Alle Rechte vorbehalten.
 set -euo pipefail
 out="${1:?Pages-Ordner}"; base="${2:?Basis-URL}"; repo="${3:?Repo-URL}"; version="${4:?Version}"
 here="$(cd "$(dirname "$0")/.." && pwd)"

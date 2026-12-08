@@ -1,4 +1,4 @@
-// Copyright © 2026 Maximilian Baumbach – MIT-Lizenz, siehe LICENSE.
+// Copyright © 2026 Maximilian Baumbach. Alle Rechte vorbehalten.
 // Ein Fenster pro Instagram-Konto, jeweils mit eigener, dauerhafter und getrennter Sitzung.
 
 const { BrowserWindow, session, screen, shell, nativeTheme, app } = require('electron');

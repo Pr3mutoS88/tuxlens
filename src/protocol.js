@@ -1,4 +1,4 @@
-// Copyright © 2026 Maximilian Baumbach – MIT-Lizenz, siehe LICENSE.
+// Copyright © 2026 Maximilian Baumbach. Alle Rechte vorbehalten.
 // Internes Protokoll tuxlens://app/… für eigene Seiten (Einstellungen, Willkommen, Offline).
 // Ersetzt file://, damit Electrons erweiterte Dateirechte abgeschaltet bleiben können.
 // Ausgeliefert werden nur Dateien aus src/ui und assets – keine anderen Pfade.

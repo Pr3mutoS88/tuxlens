@@ -1,4 +1,4 @@
-// Copyright © 2026 Maximilian Baumbach – MIT-Lizenz, siehe LICENSE.
+// Copyright © 2026 Maximilian Baumbach. Alle Rechte vorbehalten.
 // Übernahme von InstaDesk (früherer Name) nach Tuxlens – ohne erneute Anmeldung.
 //
 // Hintergrund: Die Anmelde-Cookies sind mit einem Schlüssel aus dem Schlüsselbund verschlüsselt.

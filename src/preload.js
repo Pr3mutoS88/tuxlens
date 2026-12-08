@@ -1,4 +1,4 @@
-// Copyright © 2026 Maximilian Baumbach – MIT-Lizenz, siehe LICENSE.
+// Copyright © 2026 Maximilian Baumbach. Alle Rechte vorbehalten.
 // Tuxlens – Preload-Skript
 // Läuft isoliert vor der Seite. Es ersetzt die Web-Notification-API von instagram.com
 // durch eine Hülle, die jede Meldung an den Hauptprozess weiterreicht.

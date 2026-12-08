@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3 – 2026-12-08
+
+- No open-source license any more: all rights reserved (see COPYRIGHT)
+
 ## 1.0.2 – 2026-12-07
 
 - Automatic updates through the project's own signed APT repository

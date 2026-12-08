@@ -2,7 +2,7 @@
 
 An unofficial desktop client for Instagram on Linux, built with Electron.
 
-© 2026 Maximilian Baumbach · [MIT License](LICENSE) · [Deutsch](README.de.md) · [Changelog](CHANGELOG.md) · [Latest release](https://github.com/Pr3mutoS88/tuxlens/releases/latest)
+© 2026 Maximilian Baumbach · All rights reserved · [Deutsch](README.de.md) · [Changelog](CHANGELOG.md) · [Latest release](https://github.com/Pr3mutoS88/tuxlens/releases/latest)
 
 **[Product page & installation](https://pr3mutos88.github.io/tuxlens/en/)**
 
@@ -103,6 +103,7 @@ npm run build:deb  # build a .deb (also: build:appimage, build)
 Releases, the APT repository and the product page are built automatically by GitHub Actions –
 see [RELEASING.md](RELEASING.md).
 
-## License
+## Copyright
 
-Copyright © 2026 Maximilian Baumbach. Released under the [MIT License](LICENSE).
+Copyright © 2026 Maximilian Baumbach. All rights reserved – see [COPYRIGHT](COPYRIGHT).
+The source code is publicly viewable; copying, modifying or redistributing it requires written permission.

@@ -1,4 +1,4 @@
-// Copyright © 2026 Maximilian Baumbach – MIT-Lizenz, siehe LICENSE.
+// Copyright © 2026 Maximilian Baumbach. Alle Rechte vorbehalten.
 // Rechtsklick-Menü: Electron bringt keins mit. Enthält Rechtschreibvorschläge,
 // Bearbeiten-Funktionen, Link- und Bild-Aktionen.
 // Datenschutz: Externe Links werden ohne Instagram-Weiterleitung (Tracking) geöffnet und kopiert.

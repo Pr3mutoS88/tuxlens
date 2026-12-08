@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Tuxlens – Paketquelle einrichten und App installieren.
-# Copyright © 2026 Maximilian Baumbach – MIT-Lizenz
+# Copyright © 2026 Maximilian Baumbach. Alle Rechte vorbehalten.
 #
 # Aufruf: sudo bash tuxlens-setup.sh
 # Lädt den Signierschlüssel, prüft seinen Fingerprint, trägt die Paketquelle ein

@@ -1,4 +1,4 @@
-// Copyright © 2026 Maximilian Baumbach – MIT-Lizenz, siehe LICENSE.
+// Copyright © 2026 Maximilian Baumbach. Alle Rechte vorbehalten.
 // Brücke für das Einstellungsfenster: nur diese Funktionen sind dort erreichbar.
 
 const { contextBridge, ipcRenderer } = require('electron');

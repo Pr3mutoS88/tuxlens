@@ -1,6 +1,6 @@
 {
   "name": "tuxlens",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Inoffizieller Desktop-Client für Instagram unter Linux. Copyright © 2026 Maximilian Baumbach",
   "main": "src/main.js",
   "desktopName": "tuxlens.desktop",
@@ -9,7 +9,7 @@
     "name": "Maximilian Baumbach",
     "email": "Pr3mutoS88@users.noreply.github.com"
   },
-  "license": "MIT",
+  "license": "UNLICENSED",
   "private": true,
   "scripts": {
     "start": "electron .",
@@ -33,7 +33,7 @@
       "src/**/*",
       "assets/**/*",
       "package.json",
-      "LICENSE"
+      "COPYRIGHT"
     ],
     "asarUnpack": [
       "assets/**"
@@ -91,7 +91,7 @@
         "instadesk",
         "--conflicts",
         "instadesk",
-        "LICENSE=/usr/share/doc/tuxlens/copyright",
+        "COPYRIGHT=/usr/share/doc/tuxlens/copyright",
         "flatpak/io.github.tuxlens.Tuxlens.metainfo.xml=/usr/share/metainfo/io.github.tuxlens.Tuxlens.metainfo.xml"
       ]
     },
@@ -99,8 +99,8 @@
     "copyright": "Copyright © 2026 Maximilian Baumbach",
     "extraFiles": [
       {
-        "from": "LICENSE",
-        "to": "LICENSE"
+        "from": "COPYRIGHT",
+        "to": "COPYRIGHT"
       }
     ],
     "electronFuses": {

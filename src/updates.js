@@ -1,4 +1,4 @@
-// Copyright © 2026 Maximilian Baumbach – MIT-Lizenz, siehe LICENSE.
+// Copyright © 2026 Maximilian Baumbach. Alle Rechte vorbehalten.
 // Update-Hinweis: fragt die neueste Version eines GitHub-Repositorys ab (kein automatisches Installieren).
 
 const { net, app } = require('electron');

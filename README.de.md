@@ -2,7 +2,7 @@
 
 Inoffizieller Desktop-Client für Instagram unter Linux, gebaut mit Electron.
 
-© 2026 Maximilian Baumbach · [MIT-Lizenz](LICENSE) · [English](README.md) · [Änderungen](CHANGELOG.md) · [Neueste Version](https://github.com/Pr3mutoS88/tuxlens/releases/latest)
+© 2026 Maximilian Baumbach · Alle Rechte vorbehalten · [English](README.md) · [Änderungen](CHANGELOG.md) · [Neueste Version](https://github.com/Pr3mutoS88/tuxlens/releases/latest)
 
 **[Produktseite & Installation](https://pr3mutos88.github.io/tuxlens/)**
 
@@ -135,6 +135,7 @@ flatpak/               Flatpak-Manifest, Desktop-Datei, Metainfo
 
 </details>
 
-## Lizenz
+## Urheberrecht
 
-Copyright © 2026 Maximilian Baumbach. Veröffentlicht unter der [MIT-Lizenz](LICENSE).
+Copyright © 2026 Maximilian Baumbach. Alle Rechte vorbehalten – siehe [COPYRIGHT](COPYRIGHT).
+Der Quellcode ist öffentlich einsehbar; Vervielfältigen, Verändern oder Weitergeben nur mit schriftlicher Erlaubnis.

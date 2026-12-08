@@ -1,4 +1,4 @@
-// Copyright © 2026 Maximilian Baumbach – MIT-Lizenz, siehe LICENSE.
+// Copyright © 2026 Maximilian Baumbach. Alle Rechte vorbehalten.
 // Offline-Seite: zählt herunter und lädt dann Instagram erneut.
 const TEXT = {
   de: { title: 'Keine Verbindung zu Instagram', text: 'Neuer Versuch in {s} Sekunden.', retry: 'Jetzt versuchen',
