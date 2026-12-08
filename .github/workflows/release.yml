@@ -100,7 +100,7 @@ jobs:
           cp incoming/*.deb pages/apt/
           bash scripts/build-apt-repo.sh pages/apt
           owner="${GITHUB_REPOSITORY_OWNER,,}"; repo="${GITHUB_REPOSITORY#*/}"
-          bash scripts/build-site.sh pages "https://$owner.github.io/$repo" "https://github.com/$GITHUB_REPOSITORY" "${{ needs.check.outputs.version }}
+          bash scripts/build-site.sh pages "https://$owner.github.io/$repo" "https://github.com/$GITHUB_REPOSITORY" "${{ needs.check.outputs.version }}"
       - name: Veröffentlichen
         run: |
           cd pages
