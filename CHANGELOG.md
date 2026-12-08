@@ -1,0 +1,20 @@
+# Changelog
+
+## 1.0.2 – 2026-12-07
+
+- Automatic updates through the project's own signed APT repository
+- Product page with one-command setup that verifies the signing key fingerprint
+- Update notice points to the official repository
+
+## 1.0.1 – 2026-12-07
+
+- Security update: Electron 45.3.0 → 45.6.1 (Chromium 156.0.8078.129)
+- Updated build tools
+- AppStream metadata for software centers
+
+## 1.0.0 – 2026-11-12
+
+- First release under the name Tuxlens (formerly InstaDesk); login, settings and autostart are taken over automatically
+- Encrypted login via the system keyring, debug and remote access blocked in the package
+- Notification filters, quiet hours, pause, messenger mode, focus mode, multiple accounts
+- English and German user interface
