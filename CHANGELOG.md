@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4 – 2026-12-08
+
+- Sign-in no longer hangs at the passkey step: Electron has no passkey support on Linux, so Tuxlens now reports passkeys as unavailable and Instagram offers password, SMS or authenticator app instead
+
 ## 1.0.3 – 2026-12-08
 
 - No open-source license any more: all rights reserved (see COPYRIGHT)

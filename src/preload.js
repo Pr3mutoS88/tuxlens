@@ -105,6 +105,23 @@ function installNotificationShim() {
         ? Promise.resolve({ state: 'granted', onchange: null })
         : originalQuery(desc);
   }
+  // Passkeys (WebAuthn): Electron hat unter Linux keinen Dialog dafür – eine Anfrage bliebe
+  // für immer hängen. Deshalb melden, dass Passkeys nicht verfügbar sind, und Anfragen sofort
+  // ablehnen. Instagram bietet dann andere Anmeldewege an (Passwort, SMS, Authenticator-App).
+  if (window.PublicKeyCredential) {
+    const no = () => Promise.resolve(false);
+    try {
+      Object.defineProperty(PublicKeyCredential, 'isUserVerifyingPlatformAuthenticatorAvailable', { value: no });
+      Object.defineProperty(PublicKeyCredential, 'isConditionalMediationAvailable', { value: no });
+    } catch { /* schreibgeschützt */ }
+  }
+  if (navigator.credentials) {
+    const refuse = () => Promise.reject(new DOMException('Passkeys are not available in this app.', 'NotAllowedError'));
+    const origGet = navigator.credentials.get.bind(navigator.credentials);
+    const origCreate = navigator.credentials.create.bind(navigator.credentials);
+    navigator.credentials.get = (opts) => (opts && opts.publicKey ? refuse() : origGet(opts));
+    navigator.credentials.create = (opts) => (opts && opts.publicKey ? refuse() : origCreate(opts));
+  }
   return true;
 }
 

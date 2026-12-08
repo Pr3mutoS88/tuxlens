@@ -1,6 +1,6 @@
 {
   "name": "tuxlens",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Inoffizieller Desktop-Client für Instagram unter Linux. Copyright © 2026 Maximilian Baumbach",
   "main": "src/main.js",
   "desktopName": "tuxlens.desktop",
