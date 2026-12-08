@@ -20,11 +20,13 @@ render() {
   sed -e "s|@BASE_URL@|$base|g" -e "s|@REPO_URL@|$repo|g" -e "s|@VERSION@|$version|g" -e "s|@FINGERPRINT@|$1|g" "$2"
 }
 render "$fpr_pretty" "$here/site/index.template.html" > "$out/index.html"
+mkdir -p "$out/en"
+render "$fpr_pretty" "$here/site/en/index.template.html" > "$out/en/index.html"
 render "$fpr" "$here/scripts/setup-apt-template.sh" > "$out/setup.sh"
-chmod 0644 "$out/index.html" "$out/setup.sh"
+chmod 0644 "$out/index.html" "$out/en/index.html" "$out/setup.sh"
 touch "$out/.nojekyll"
 
-if grep -q '@[A-Z_]*@' "$out/index.html" "$out/setup.sh"; then
+if grep -q '@[A-Z_]*@' "$out/index.html" "$out/en/index.html" "$out/setup.sh"; then
   echo "Nicht ersetzte Platzhalter gefunden" >&2; exit 1
 fi
 echo "Produktseite erzeugt: Version $version, Schlüssel $fpr"

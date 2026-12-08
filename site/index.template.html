@@ -9,6 +9,20 @@
 <meta property="og:description" content="Instagram als echte Linux-App – mit Systembenachrichtigungen, im Tray und mit verschlüsselter Anmeldung.">
 <meta property="og:image" content="@BASE_URL@/img/willkommen.png">
 <link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="alternate" hreflang="de" href="@BASE_URL@/">
+<link rel="alternate" hreflang="en" href="@BASE_URL@/en/">
+<link rel="alternate" hreflang="x-default" href="@BASE_URL@/">
+<script>
+  // Besucher ohne Deutsch in den Browser-Spracheinstellungen auf die englische Seite leiten.
+  // Ein Klick auf „DE“ (…/?lang=de) verhindert die Umleitung. Nichts wird gespeichert.
+  (function () {
+    try {
+      if (/[?&]lang=de\b/.test(location.search)) return;
+      var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'de'];
+      if (!langs.some(function (l) { return /^de\b/i.test(l); })) location.replace('en/' + location.hash);
+    } catch (e) {}
+  })();
+</script>
 <style>
   :root {
     --bg: #121016; --bg2: #18141d; --card: #221d29; --line: #322a3b;
@@ -30,8 +44,13 @@
     background:
       radial-gradient(circle at 88% 12%, rgba(52,227,242,.10) 0%, transparent 28%),
       radial-gradient(circle at 80% 30%, var(--violet) 0%, var(--bg) 58%);
-    padding: 72px 0 56px; overflow: hidden;
+    padding: 72px 0 56px; overflow: hidden; position: relative;
   }
+  .langs { position: absolute; top: 18px; right: 20px; font-size: 14px; color: var(--dim); }
+  .langs a, .langs b { display: inline-block; padding: 4px 10px; border-radius: 999px; text-decoration: none; }
+  .langs a { color: var(--muted); border: 1px solid var(--line); }
+  .langs a:hover { color: var(--fg); }
+  .langs b { color: var(--fg); background: var(--card); }
   .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
   .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
   .brand img { width: 72px; height: 72px; }
@@ -119,6 +138,7 @@
 <body>
 
 <header class="hero">
+  <nav class="langs" aria-label="Sprache / Language"><b>DE</b> <a href="en/" hreflang="en" lang="en">EN</a></nav>
   <div class="wrap hero-grid">
     <div>
       <div class="brand">
