@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuxlens – Desktop client for Instagram on Linux</title>
+<meta name="description" content="Unofficial desktop client for Instagram on Linux: system notifications, tray with unread count, messenger mode, encrypted login and automatic updates via apt.">
+<meta property="og:title" content="Tuxlens">
+<meta property="og:description" content="Instagram as a real Linux app – with system notifications, in the tray and with an encrypted login.">
+<meta property="og:image" content="https://pr3mutos88.github.io/tuxlens/img/welcome-en.png">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="alternate" hreflang="de" href="https://pr3mutos88.github.io/tuxlens/">
+<link rel="alternate" hreflang="en" href="https://pr3mutos88.github.io/tuxlens/en/">
+<link rel="alternate" hreflang="x-default" href="https://pr3mutos88.github.io/tuxlens/">
+<style>
+  :root {
+    --bg: #121016; --bg2: #18141d; --card: #221d29; --line: #322a3b;
+    --fg: #f4f0f6; --muted: #cbc4d1; --dim: #918a98;
+    --accent: #ff7a45; --accent-deep: #e8573d; --violet: #3b1458; --cyan: #34e3f2;
+    --mono: ui-monospace, "DejaVu Sans Mono", "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 17px/1.6 system-ui, "Ubuntu", "Cantarell", "Noto Sans", sans-serif;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  header.hero {
+    background:
+      radial-gradient(circle at 88% 12%, rgba(52,227,242,.10) 0%, transparent 28%),
+      radial-gradient(circle at 80% 30%, var(--violet) 0%, var(--bg) 58%);
+    padding: 72px 0 56px; overflow: hidden; position: relative;
+  }
+  .langs { position: absolute; top: 18px; right: 20px; font-size: 14px; color: var(--dim); }
+  .langs a, .langs b { display: inline-block; padding: 4px 10px; border-radius: 999px; text-decoration: none; }
+  .langs a { color: var(--muted); border: 1px solid var(--line); }
+  .langs a:hover { color: var(--fg); }
+  .langs b { color: var(--fg); background: var(--card); }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+  .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+  .brand img { width: 72px; height: 72px; }
+  .eyebrow { color: var(--accent); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: 14px; margin: 0; }
+  h1 { font-size: clamp(44px, 7vw, 76px); line-height: 1.02; margin: 0 0 16px; letter-spacing: -0.025em; }
+  .lead { font-size: clamp(18px, 2.4vw, 22px); color: var(--muted); max-width: 560px; margin: 0 0 28px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; }
+  .btn.primary { background: linear-gradient(90deg, var(--accent-deep), var(--accent)); color: #fff6f2; }
+  .btn.ghost { border: 1px solid var(--line); color: var(--fg); }
+  .btn:hover { filter: brightness(1.1); }
+
+  /* Desktop-Szene im Hero: eigenes Fenster, Benachrichtigung, Panel mit Tray-Symbol */
+  .desk { position: relative; border-radius: 18px; border: 1px solid var(--line);
+    background: linear-gradient(160deg, #2a1640 0%, #171219 70%); padding: 104px 28px 64px; box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+  .desk .win { display: block; width: 78%; height: auto; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+  .toast { position: absolute; top: 22px; right: 18px; width: 58%; max-width: 330px; display: flex; gap: 12px; align-items: flex-start;
+    background: rgba(36,31,43,.96); border: 1px solid #453b50; border-radius: 12px; padding: 12px 14px; box-shadow: 0 14px 36px rgba(0,0,0,.5); }
+  .toast img { width: 36px; height: 36px; flex: none; }
+  .toast b { display: block; font-size: 14.5px; }
+  .toast span { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+  .toast small { color: var(--dim); font-size: 12px; }
+  .panel { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; border-radius: 0 0 18px 18px;
+    background: rgba(10,9,12,.85); border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: flex-end; gap: 14px; padding: 0 16px; color: var(--dim); font-size: 13px; }
+  .panel img { width: 22px; height: 22px; }
+  .caption { color: var(--dim); font-size: 13px; margin: 10px 0 0; text-align: right; }
+
+  section { padding: 72px 0; }
+  section.alt { background: var(--bg2); }
+  h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0 0 12px; }
+  .sub { color: var(--muted); margin: 0 0 36px; max-width: 680px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .grid.three { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .card h3 { hyphens: auto; overflow-wrap: break-word; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .card h3 { margin: 0 0 6px; font-size: 20px; }
+  .card p { margin: 0; color: var(--muted); }
+  .card .ic { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; margin-bottom: 14px;
+    background: rgba(255,122,69,.14); color: var(--accent); }
+  .ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .split + .split { margin-top: 72px; }
+  .split ul { margin: 0; padding-left: 20px; color: var(--muted); }
+  .split li { margin-bottom: 6px; }
+  .shot { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+  .stage { background: radial-gradient(circle at 50% 40%, var(--violet) 0%, #1a151f 72%); border: 1px solid var(--line); border-radius: 20px; padding: 36px; }
+  .stage .shot { max-width: 440px; margin: 0 auto; }
+
+  table.keys { border-collapse: collapse; width: 100%; max-width: 720px; }
+  .keys td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .keys td:first-child { white-space: nowrap; width: 1%; }
+  kbd { font-family: var(--mono); font-size: 14px; background: var(--card); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 2px 7px; color: var(--fg); }
+
+  .steps { counter-reset: step; display: grid; gap: 18px; max-width: 860px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; }
+  .step h3 { margin: 0 0 10px; font-size: 19px; }
+  .step h3::before { counter-increment: step; content: counter(step); display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 10px; border-radius: 50%; background: var(--accent-deep); color: #fff6f2; font-size: 15px; }
+  .step p { margin: 0; color: var(--muted); }
+  .code { position: relative; }
+  pre { margin: 0; background: #0c0a0e; border: 1px solid var(--line); border-radius: 10px; padding: 16px 104px 16px 18px; max-width: 100%; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .grid > *, .split > *, .steps > *, .step > *, .hero-grid > * { min-width: 0; }
+  code, .fpr { overflow-wrap: anywhere; }
+  code { font-family: var(--mono); font-size: 14.5px; color: var(--fg); }
+  .copy { position: absolute; top: 8px; right: 8px; background: var(--card); color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  .copy:hover { color: var(--fg); }
+  .note { color: var(--dim); font-size: 15px; margin-top: 10px; }
+  .fpr { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+  footer { padding: 40px 0 56px; color: var(--dim); font-size: 14px; border-top: 1px solid var(--line); }
+  footer p { margin: 4px 0; }
+
+  @media (max-width: 900px) {
+    .hero-grid, .split { grid-template-columns: 1fr; gap: 28px; }
+    .split .stage { order: 2; }
+  }
+  @media (max-width: 760px) {
+    pre { padding: 48px 16px 16px; }
+    .stage { padding: 20px; }
+    header.hero { padding-top: 48px; }
+    .toast { position: static; width: auto; max-width: none; margin-top: 16px; }
+    .desk { padding: 20px 16px 56px; }
+    .desk .win { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <nav class="langs" aria-label="Language / Sprache"><a href="../?lang=de" hreflang="de" lang="de">DE</a> <b>EN</b></nav>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="brand">
+        <img src="../img/logo.png" width="128" height="128" alt="">
+        <p class="eyebrow">Version 1.0.2 · Open Source · Linux</p>
+      </div>
+      <h1>Tuxlens</h1>
+      <p class="lead">Instagram as a real Linux app – with system notifications, in the tray and with an encrypted login. Set it up once and updates arrive on their own.</p>
+      <div class="buttons">
+        <a class="btn primary" href="#installieren">Install</a>
+        <a class="btn ghost" href="https://github.com/Pr3mutoS88/tuxlens">Source code on GitHub</a>
+      </div>
+    </div>
+    <div>
+      <div class="desk" role="img" aria-label="Tuxlens on the Linux desktop: welcome window, a system notification for a new direct message and the tray icon with three unread items">
+        <img class="win" src="../img/welcome-en.png" width="1120" height="1330" alt="">
+        <div class="toast">
+          <img src="../img/logo.png" width="128" height="128" alt="">
+          <div><b>anna.m</b><span>Hey, are you coming tonight?</span><small>Tuxlens · now</small></div>
+        </div>
+        <div class="panel"><span>3 unread</span><img src="../img/tray-3.png" width="44" height="44" alt=""><span>19:42</span></div>
+      </div>
+      <p class="caption">Example with a made-up message</p>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Everything a browser tab is missing</h2>
+    <p class="sub">Tuxlens shows the regular Instagram web interface in its own window and adds what you expect from a desktop app.</p>
+    <div class="grid three">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7.5 2 7.5H4S6 15 6 9"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div><h3>System notifications</h3><p>Direct messages, comments and followers as real desktop notifications – one click opens the chat.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="15" width="18" height="6" rx="2"/><circle cx="17" cy="8" r="4"/><path d="M17 6.5v3"/></svg></div><h3>Tray with unread count</h3><p>Keeps running in the background; the panel icon shows unread items.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3>Messenger mode</h3><p>A narrow chat window at the edge of the screen, optionally always on top.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Focus mode</h3><p>Hides Reels and Explore – only your feed and messages remain.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14a6.5 6.5 0 0 1 3 6"/></svg></div><h3>Multiple accounts</h3><p>Separate sessions, switchable from the tray; inactive accounts can sleep.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></div><h3>Quiet hours &amp; pause</h3><p>Silent at night or paused for an hour – with one click in the tray.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>Notifications on your terms</h2>
+        <p class="sub">Each type of notification can be turned off individually.</p>
+        <ul>
+          <li>Direct messages, comments, likes and followers selectable separately</li>
+          <li>Hide message text and sender if you like</li>
+          <li>Quiet hours across midnight, e.g. 10 pm to 7 am</li>
+          <li>The sender's profile picture right in the notification</li>
+        </ul>
+      </div>
+      <div class="stage"><img class="shot" src="../img/settings-en.png" width="1160" height="1130" alt="Tuxlens settings: notifications by type, message text, sound and quiet hours"></div>
+    </div>
+    <div class="split">
+      <div>
+        <h2>Your login stays with you</h2>
+        <p class="sub">Privacy is not an add-on but built in – and automatically tested.</p>
+        <ul>
+          <li>Login encrypted with the system keyring, no password stored</li>
+          <li>No telemetry, no crash reports, no statistics</li>
+          <li>External links open without Instagram's tracking redirect</li>
+          <li>Remote-control and debug access blocked in the package</li>
+          <li>“Delete all local data” really removes everything from disk</li>
+        </ul>
+      </div>
+      <div class="stage"><img class="shot" src="../img/privacy-en.png" width="1160" height="880" alt="Privacy settings: login data encrypted, spell checking, developer tools blocked, delete all local data"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Keyboard friendly</h2>
+    <p class="sub">Press <kbd>Super</kbd>+<kbd>I</kbd> anywhere to show or hide Tuxlens – the shortcut is configurable.</p>
+    <table class="keys">
+      <tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>4</kbd></td><td>Feed, direct messages, Explore, profile</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>M</kbd></td><td>Toggle messenger mode</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>,</kbd></td><td>Settings</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>−</kbd> / <kbd>0</kbd></td><td>Zoom, remembered per account</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="installieren" class="alt">
+  <div class="wrap">
+    <h2>Install</h2>
+    <p class="sub">For Linux Mint, Ubuntu and Debian (64-bit). Run once per computer in a terminal:</p>
+    <div class="steps">
+      <div class="step">
+        <h3>Add the package repository and install the app</h3>
+        <div class="code"><pre><code>wget -qO /tmp/tuxlens-setup.sh https://pr3mutos88.github.io/tuxlens/setup.sh
+sudo bash /tmp/tuxlens-setup.sh</code></pre><button class="copy" type="button">Copy</button></div>
+        <p class="note">The script verifies the signing key by its fingerprint. Review it first: <code>less /tmp/tuxlens-setup.sh</code></p>
+      </div>
+      <div class="step">
+        <h3>Optional: fully automatic updates</h3>
+        <div class="code"><pre><code>sudo mintupdate-automation upgrade enable</code></pre><button class="copy" type="button">Copy</button></div>
+        <p class="note">Otherwise new versions appear in the Update Manager.</p>
+      </div>
+      <div class="step">
+        <h3>Sign in and turn on notifications</h3>
+        <p>Open Tuxlens from the menu and sign in to Instagram right in its window. Then enable browser notifications in Instagram under <b>Settings → Notifications</b>.</p>
+      </div>
+    </div>
+    <p class="note">Switching from InstaDesk: Tuxlens replaces it automatically and keeps your login and settings. Single packages (.deb, AppImage): <a href="https://github.com/Pr3mutoS88/tuxlens/releases">GitHub-Releases</a> – installed this way there are no automatic updates.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Stable and secure</h2>
+    <div class="grid">
+      <div class="card"><h3>Automatic updates</h3><p>New versions are tested, built and delivered through the Update Manager.</p></div>
+      <div class="card"><h3>Signed</h3><p>apt only installs packages carrying this project's valid signature.</p></div>
+      <div class="card"><h3>Isolated</h3><p>Sandbox for all windows; Instagram gets no access to your system or devices.</p></div>
+      <div class="card"><h3>Robust</h3><p>Memory watchdog, offline page with automatic retry, crash recovery.</p></div>
+    </div>
+    <p class="note" style="margin-top:28px">Signing key fingerprint:<br><span class="fpr">D9E5 DE68 011E A4A3 9EE8 DB08 9570 92A2 B53E A8F7</span></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Maximilian Baumbach · <a href="https://github.com/Pr3mutoS88/tuxlens/blob/main/LICENSE">MIT License</a> · <a href="https://github.com/Pr3mutoS88/tuxlens">GitHub</a> · <a href="https://github.com/Pr3mutoS88/tuxlens#datenschutz-und-sicherheit">Privacy</a></p>
+    <p>Unofficial project, not affiliated with Instagram or Meta. “Instagram” is a trademark of Meta Platforms, Inc.</p>
+    <p>This page loads no external fonts or scripts and sets no cookies.</p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.parentElement.querySelector('code').textContent;
+      var done = function () { btn.textContent = 'Copied ✓'; setTimeout(function () { btn.textContent = 'Copy'; }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
+    });
+  });
+</script>
+</body>
+</html>
