@@ -2,39 +2,39 @@
 Hash: SHA512
 
 Architectures: amd64
-Date: Mon, 07 Dec 2026 17:20:41 +0000
+Date: Tue, 08 Dec 2026 15:50:59 +0000
 Label: Tuxlens
 Origin: Tuxlens
 Suite: stable
 MD5Sum:
- e98b7c26d0ea64055442eaeaee1f8bdc              866 Packages
- 55896e54b44f669b74482ee28a96447f              556 Packages.gz
- f148af63c54e74e4ce55bc868bdbc83e              104 Release
+ 6925b3897d4baaf3024b1aa21263a18c             1739 Packages
+ 7083ac2f87e330ae266ae5e0962e0d09              694 Packages.gz
+ 998011e3fda485f03ea5901646644be6              104 Release
 SHA1:
- 0a05a1d90417b45466ecb27fa24d0c85f33ffa1d              866 Packages
- fff6bd64a65c98d9b8ee2924ad7f6c1997d245dc              556 Packages.gz
- 030b160701ceaa6e38ff6d5cd214fceeb8e2b5a2              104 Release
+ 6b0b060bc90ebf95e46146593afa5b6765d6aa39             1739 Packages
+ 01278fd3944fd1be38f67a15d1fc350734b14a10              694 Packages.gz
+ 6598eedc164c4905c861fddea261a60bda3ac8c4              104 Release
 SHA256:
- 77e1c445682073ee2f56a8575b85961c0846a76bbb58e67012d04e0649e5427a              866 Packages
- 55c586cc7f32511cb8c5594e10f64ab6e353b150e8ee0d9c2ba88db303504348              556 Packages.gz
- 323efd1d05fcbb252eba15f256b2763de4b4bd82d6f805dabdfe5ee34e5ba886              104 Release
+ e6a6d5fe596e67d82672f96b20df9735757135d44cf4455c4d362685ee27a3e7             1739 Packages
+ dd7347e6aa1f6753b6f39c016de6f5e2a81fefb06a0fe02d586f369e890b397d              694 Packages.gz
+ 7f0b9c4fc5567c4f41e5c4376d7111b139e108f8d6381a87147378e94c81f8b4              104 Release
 SHA512:
- 76d9646599e83e27233873a9fe5a5094af0a690c568e0edf5f31206d00d589e5dc98050efc31a93bb616cf1271ad8be28fa3ff3e45e1dec578c45ada26c0b0c7              866 Packages
- a4c527347b11885cf195a517188ff3c008b69c945905535d60a090964d923c247f3f84a08837054302161fcaf2cdfa2f091024d397f7edf272fe6eee19990457              556 Packages.gz
- 318ff44aa4e8822430dbf2f58e6768340c27011dd2fdae7e07b19480bf36a3c08cc7d727f51837871ccee733fdab6e8f733e1316899a3d79fc4942ab84277d47              104 Release
+ c9f853f39472ef920a0f50c0f549294502bac55952fad692453acb919f2217808a58f569cb6bea601f6c4a170899978d538480ab6b457214538abb3489488413             1739 Packages
+ 7bf1dcd399484d43884ffd88394f5090fd6e7495c5af36bd7f7d1db98ef22dcac058a2f53877d57212ab4d0d7ff9a90e72b4a0a57c63a6dce25741c45367b1cb              694 Packages.gz
+ 47340f02c54e2e573971a5376de4ea9c4262a439eaad4549129926b55d4355e13bcb821a95fba6a78e744165aeec61449a69b659c0138e02d2c27eda61c572c4              104 Release
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEE2eXeaAEepKOe6NsIlXCSorU+qPcFAmsW6uoACgkQlXCSorU+
-qPeJaRAApIIZCrTiBl0lzOHTIA8wzJDtQ65RfP9WE08LKZMuDGaYyu+rjsnZy3Q7
-pF0owpj3pSGnfh+1qYz6NfKxuvn6n/DQMKZ7LmngRPPkEq0Sln9T9lQwcqeqL30p
-cyWnWxdD10i6RZiLbbOK6rCQagv3eqHf6+17Nvl4OKcNtKox8OS0EHXetK+KgpoB
-iVax0vS328SutmLTi1zRHzFL2xPTqd4d9kPB0G8aWcJcUbQc6a/ziW9hkwbhPrlY
-VyfufW0bHbxfUeWm5pSigG9kiMh9JurAFNT/3/lDHltR+JN7F/Y+jYYowQE9C+4z
-OsW/IBN0e9AuU88x10u4rveKifSg1b+YvDsxMhFP9m/t9k4jgnFKMW/IXp6fDFmm
-bRiCSDdhQUmu0/jifSSfv/7Z0a6J81oKApogyOoiKtZ4EyEp7PSJl+mCRpmE7dqW
-gUG4ylMiE3bXQMzCUbW/uMzklnUdxKsBr/fp/+0WJeKDFkU9YJw9ifJ9xcKm9rSd
-xrEitBkVQdZUixwFE+Mm7w48Y7KboBbnA/uKb4/4pmgHvuuCYhsSafft5ySV/zXl
-wssJ/l4VGbAZ6SL53zhtzPRaTt2EkXMvSSfLjWFVmHyYEp5WA+j9+7f7VJBtMRnZ
-23TJ/x/8ai9FbvD4EIjSJQE4BHlmbMRn/36BlG207n8eWrsx1Vg=
-=Tr5n
+iQIzBAEBCgAdFiEE2eXeaAEepKOe6NsIlXCSorU+qPcFAmsYJ2UACgkQlXCSorU+
+qPef5g/+IBF6SCMxaYProqG7NJ+O3kICZqs/p7bctIhMDdeLudmJ4xg/XsBhTCyw
+fHdtWKKeINsmcldfd93WDxedyLu4D45RZZSsEBw14VLzAMEoVYBXtTFDTR0or8PG
+Vi/+RsoIEaqQxt2/YIH4n/sTma9JCPcEtJEKWieEbgLmvUYwNjIr7UxyWTuKUXp7
+68LzUJBwu4eg+8/q1RGno/kqipHFNXJhqgIB6T3YwNT6Buq7zvPhmjI5VwCTRVdC
+8dHH8vYx5t9K6+C5wCL3XhHgYUmrfnmJSMX2OAAbTmyGZiDxm4c/rNEW0C06tJHx
+e9TVUjvvM2CyE78yfaVwlBkzKc69O5KoD+ODF8N315BMzdU7cH9zsoZl8x/+MYJq
+UO78iQ6r0mSqpPnzmek3v1C+d2cKW9EI2ovMZRvCTkXyfT4acf4hCpck24ICUDfa
+pZVyreGnBHohn0d08bRnJf8yySXShwyQGIkhAp3sWU1q/GckYa/4UbvDosvfKCFY
+9h5GR1Noh74GYvD+x7Ie9bfbMK6tuXZfmOQh6zbg3yxulDMGAFMEbBFkDGgXKkZ/
+y9FBHOvBMblcUWpCrNJsji2EAaL6eYqw73PZDPoMjEyuXxJfyGZxnIY9+E35g/SI
+4pVwup952fOgpuzikb8qP7Ep89wFF3l5k/Z4TsnkxJ9J3GKwlRQ=
+=xbIh
 -----END PGP SIGNATURE-----
