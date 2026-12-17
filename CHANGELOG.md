@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.5 – 2026-12-17
+
+- Narrow windows: Instagram's floating messages button no longer covers the comment field (emoji and send buttons)
+- Thin scrollbars without arrow buttons, so comments no longer overflow sideways
+
 ## 1.0.4 – 2026-12-08
 
 - Sign-in no longer hangs at the passkey step: Electron has no passkey support on Linux, so Tuxlens now reports passkeys as unavailable and Instagram offers password, SMS or authenticator app instead

@@ -133,3 +133,63 @@ try {
     .executeJavaScript(`(${installNotificationShim.toString()})()`)
     .catch((e) => console.error('[Tuxlens] Benachrichtigungs-Hülle fehlgeschlagen:', e));
 }
+
+// Layout: In schmalen Fenstern liegt Instagrams schwebender „Nachrichten“-Knopf (unten rechts)
+// über Eingabefeldern, z. B. dem Kommentarfeld – Emoji- und Senden-Knopf sind dann verdeckt.
+// Der Knopf wird nur ausgeblendet, solange er ein Eingabefeld überdeckt. Erkannt wird er an
+// Lage und Größe (klein, fest positioniert, unten rechts), nicht an Instagrams Klassennamen,
+// die sich ständig ändern.
+function setupLayoutFixes() {
+  if (!/(^|\.)instagram\.com$/.test(location.hostname)) return;
+  const hidden = new Set();
+  const MAX_W = 200, MAX_H = 120, AREA = 160;
+
+  const overlaps = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+  const visible = (r) => r.width > 0 && r.height > 0;
+
+  // Kleines, fest positioniertes Element (bis 8 Ebenen über dem Treffer) suchen.
+  function floatingAncestor(el) {
+    for (let i = 0; el && el !== document.body && i < 8; i++, el = el.parentElement) {
+      if (getComputedStyle(el).position === 'fixed') {
+        const r = el.getBoundingClientRect();
+        return r.width <= MAX_W && r.height <= MAX_H ? el : null;
+      }
+    }
+    return null;
+  }
+
+  function check() {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const candidates = new Set(hidden);
+    for (let dx = 20; dx <= AREA; dx += 35) {
+      for (let dy = 20; dy <= AREA; dy += 35) {
+        for (const el of document.elementsFromPoint(vw - dx, vh - dy)) {
+          const f = floatingAncestor(el);
+          if (f) candidates.add(f);
+        }
+      }
+    }
+    if (!candidates.size) return;
+    const fields = [...document.querySelectorAll('textarea, input[type="text"], [contenteditable="true"]')]
+      .map((f) => ({ f, r: f.getBoundingClientRect() }))
+      .filter(({ r }) => visible(r));
+    for (const c of candidates) {
+      if (!c.isConnected) { hidden.delete(c); continue; }
+      const r = c.getBoundingClientRect();
+      const covers = fields.some(({ f, r: fr }) => !c.contains(f) && !f.contains(c) && overlaps(r, fr));
+      if (covers && !hidden.has(c)) { c.style.setProperty('visibility', 'hidden', 'important'); hidden.add(c); }
+      else if (!covers && hidden.has(c)) { c.style.removeProperty('visibility'); hidden.delete(c); }
+    }
+  }
+
+  let timer = null;
+  const schedule = () => { if (!timer) timer = setTimeout(() => { timer = null; try { check(); } catch { /* nie die Seite stören */ } }, 400); };
+  const start = () => {
+    new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('resize', schedule);
+    schedule();
+  };
+  if (document.body) start();
+  else window.addEventListener('DOMContentLoaded', start, { once: true });
+}
+setupLayoutFixes();

@@ -17,6 +17,12 @@ const FOCUS_CSS = `
   a[href="/reels/"], a[href^="/reels/"], a[href="/explore/"], a[href^="/explore/"] { display: none !important; }
 `;
 
+// Schmale Bildlaufleisten ohne Pfeiltasten: In schmalen Fenstern nehmen die breiten
+// GTK-Leisten Instagram so viel Platz, dass Kommentare und Eingabefelder überlaufen.
+const LAYOUT_CSS = `
+  * { scrollbar-width: thin; }
+`;
+
 const NORMAL_MIN = { width: 500, height: 600 };
 const MESSENGER_MIN = { width: 360, height: 480 };
 const MEMORY_LIMIT_KB = 1.5 * 1024 * 1024; // Renderer über 1,5 GB → im Hintergrund neu laden
@@ -162,6 +168,7 @@ class AccountWindow {
     // Nach jedem vollständigen Laden ist eingefügtes CSS weg – neu anwenden.
     wc.on('dom-ready', () => {
       this.focusCssKey = null;
+      if (isInstagramUrl(wc.getURL())) wc.insertCSS(LAYOUT_CSS).catch(() => {});
       this.applyFocusMode(this.ctx.settings.get().focusMode);
     });
 
