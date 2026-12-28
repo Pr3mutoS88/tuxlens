@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.6 – 2026-12-28
+
+- Security update: Electron 45.6.1 → 45.8.2 (Chromium 156.0.8078.159)
+- Flatpak: runtime 25.08 replaces 24.08, which no longer receives security updates
+
 ## 1.0.5 – 2026-12-17
 
 - Narrow windows: Instagram's floating messages button no longer covers the comment field (emoji and send buttons)
