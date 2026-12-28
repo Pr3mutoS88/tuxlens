@@ -11,7 +11,7 @@
 
 The **Release** workflow notices the new version and then:
 
-- runs the tests, builds the .deb and AppImage, and verifies the Electron fuses in the package,
+- runs the tests, builds the .deb, and verifies the Electron fuses in the package,
 - creates the GitHub release and the `v<version>` tag,
 - rebuilds the signed APT repository and the product page on the `gh-pages` branch.
 

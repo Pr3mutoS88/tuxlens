@@ -56,7 +56,7 @@ Instagram under *Settings → Notifications*.
 
 Signing key fingerprint: `D9E5 DE68 011E A4A3 9EE8 DB08 9570 92A2 B53E A8F7`
 
-Single packages (.deb, AppImage) are available on the [releases page](https://github.com/Pr3mutoS88/tuxlens/releases);
+Single packages (.deb) are available on the [releases page](https://github.com/Pr3mutoS88/tuxlens/releases);
 installed that way there are no automatic updates. Coming from **InstaDesk** (the former name)? Tuxlens replaces it
 automatically and keeps your login and settings.
 
@@ -97,7 +97,7 @@ Requires Node.js 22 or newer.
 npm install
 npm start
 npm test           # unit tests for filters, quiet hours, settings, privacy functions, migration
-npm run build:deb  # build a .deb (also: build:appimage, build)
+npm run build:deb  # build a .deb (also: build)
 ```
 
 Releases, the APT repository and the product page are built automatically by GitHub Actions –
@@ -105,7 +105,8 @@ see [RELEASING.md](RELEASING.md).
 
 ## Copyright
 
-Copyright © 2026 Maximilian Baumbach. All rights reserved – see [COPYRIGHT](COPYRIGHT).
-The source code is publicly viewable; copying, modifying or redistributing it requires written permission.
+© 2026 Maximilian Baumbach · All rights reserved – see [COPYRIGHT](COPYRIGHT).
+
+Maximilian Baumbach is the owner and author of the program, scripts, product page and graphics. The published program may be used for private purposes. The source code is published for viewing only; no further license is granted. Copying, redistributing or modifying it, even in part, requires the owner's written permission.
 
 Third-party components are covered by their own licenses, see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
