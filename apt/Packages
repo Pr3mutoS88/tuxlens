@@ -1,26 +1,4 @@
 Package: tuxlens
-Version: 1.0.3
-Architecture: amd64
-Maintainer: Maximilian Baumbach <Pr3mutoS88@users.noreply.github.com>
-Installed-Size: 283107
-Depends: libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0, libayatana-appindicator3-1 | libappindicator3-1
-Recommends: libappindicator3-1
-Conflicts: instadesk
-Replaces: instadesk
-Filename: ./tuxlens_1.0.3_amd64.deb
-Size: 103117908
-MD5sum: d1aa595737ba96d44cea6d2f05ef8507
-SHA1: 384b2fc3dbdd9a1e2e65ca6812b73a15ce13039c
-SHA256: a2bb4cdf40bac75016e1626e50dc4bc4c912cd3bb3963b1cf57b12ae7027678c
-Section: net
-Priority: optional
-Homepage: https://github.com/Pr3mutoS88/tuxlens
-Description: Inoffizieller Desktop-Client für Instagram
-  Inoffizieller Desktop-Client für Instagram unter Linux. Copyright © 2026 Maximilian Baumbach
-License: UNLICENSED
-Vendor: Maximilian Baumbach
-
-Package: tuxlens
 Version: 1.0.4
 Architecture: amd64
 Maintainer: Maximilian Baumbach <Pr3mutoS88@users.noreply.github.com>
@@ -56,6 +34,28 @@ Size: 103119504
 MD5sum: 223de6790c5f06191786ea8a77553fa6
 SHA1: 3593dfa005f803733266055862b663ef7f821494
 SHA256: eabca86bd17f529840142fc51bca954a98d1b87022c3d34ccb20fab5d4834e58
+Section: net
+Priority: optional
+Homepage: https://github.com/Pr3mutoS88/tuxlens
+Description: Inoffizieller Desktop-Client für Instagram
+  Inoffizieller Desktop-Client für Instagram unter Linux. Copyright © 2026 Maximilian Baumbach
+License: UNLICENSED
+Vendor: Maximilian Baumbach
+
+Package: tuxlens
+Version: 1.0.6
+Architecture: amd64
+Maintainer: Maximilian Baumbach <Pr3mutoS88@users.noreply.github.com>
+Installed-Size: 283206
+Depends: libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0, libayatana-appindicator3-1 | libappindicator3-1
+Recommends: libappindicator3-1
+Conflicts: instadesk
+Replaces: instadesk
+Filename: ./tuxlens_1.0.6_amd64.deb
+Size: 102997792
+MD5sum: ebd4cda8a819bfcc0e5a2d27e7fb2767
+SHA1: ad9919a99473b2b1c48d15fc66ffdc94b1f57642
+SHA256: 554f843d3a89b541e315b43c32a84208cced317658921e79abf7ef300e3d59b7
 Section: net
 Priority: optional
 Homepage: https://github.com/Pr3mutoS88/tuxlens
