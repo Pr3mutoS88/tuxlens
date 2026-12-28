@@ -139,3 +139,5 @@ flatpak/               Flatpak-Manifest, Desktop-Datei, Metainfo
 
 Copyright © 2026 Maximilian Baumbach. Alle Rechte vorbehalten – siehe [COPYRIGHT](COPYRIGHT).
 Der Quellcode ist öffentlich einsehbar; Vervielfältigen, Verändern oder Weitergeben nur mit schriftlicher Erlaubnis.
+
+Für enthaltene Bausteine Dritter gelten deren eigene Lizenzen, siehe [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

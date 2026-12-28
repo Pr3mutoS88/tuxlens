@@ -55,7 +55,7 @@ jobs:
       - name: Sicherheitsschalter (Fuses) im Paket prüfen
         run: npx @electron/fuses read --app dist/linux-unpacked/tuxlens | tee fuses.txt && grep -q "EnableCookieEncryption is Enabled" fuses.txt && grep -q "RunAsNode is Disabled" fuses.txt
       - name: Prüfsummen
-        run: cd dist && sha256sum *.deb *.AppImage > SHA256SUMS
+        run: cp THIRD-PARTY-NOTICES.md dist/ && cd dist && sha256sum *.deb *.AppImage THIRD-PARTY-NOTICES.md > SHA256SUMS
       - uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ needs.check.outputs.version }}
@@ -64,6 +64,7 @@ jobs:
           files: |
             dist/*.deb
             dist/*.AppImage
+            dist/THIRD-PARTY-NOTICES.md
             dist/SHA256SUMS
           generate_release_notes: true
       - uses: actions/upload-artifact@v7

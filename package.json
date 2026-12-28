@@ -26,6 +26,7 @@
     "electron-builder": "^26.18.0"
   },
   "build": {
+    "afterPack": "scripts/third-party-notices.js",
     "appId": "io.github.tuxlens.Tuxlens",
     "productName": "Tuxlens",
     "executableName": "tuxlens",
