@@ -107,3 +107,5 @@ see [RELEASING.md](RELEASING.md).
 
 Copyright © 2026 Maximilian Baumbach. All rights reserved – see [COPYRIGHT](COPYRIGHT).
 The source code is publicly viewable; copying, modifying or redistributing it requires written permission.
+
+Third-party components are covered by their own licenses, see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
