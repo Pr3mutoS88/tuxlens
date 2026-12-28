@@ -7,10 +7,10 @@
 #   flatpak-builder --user --install --force-clean build-dir flatpak/io.github.tuxlens.Tuxlens.yml
 app-id: io.github.tuxlens.Tuxlens
 runtime: org.freedesktop.Platform
-runtime-version: '24.08'
+runtime-version: '25.08'
 sdk: org.freedesktop.Sdk
 base: org.electronjs.Electron2.BaseApp
-base-version: '24.08'
+base-version: '25.08'
 command: tuxlens
 separate-locales: false
 finish-args:
