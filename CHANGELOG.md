@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.7 – 2026-12-28
+
+- The AppImage is discontinued; Tuxlens is available as `.deb`, best through the package repository
+- Notices for third-party components (Electron, Chromium) are included in the package
+- Uniform copyright notice: the published program may be used for private purposes
+
 ## 1.0.6 – 2026-12-28
 
 - Security update: Electron 45.6.1 → 45.8.2 (Chromium 156.0.8078.159)

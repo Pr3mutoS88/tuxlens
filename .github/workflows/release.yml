@@ -1,5 +1,5 @@
 # Veröffentlicht automatisch, sobald die Version in package.json steigt:
-# testet, baut .deb und AppImage, erstellt das GitHub-Release (inkl. Tag)
+# testet, baut das .deb, erstellt das GitHub-Release (inkl. Tag)
 # und aktualisiert die signierte APT-Paketquelle auf GitHub Pages.
 #
 # Einmalig einrichten (siehe README):
@@ -51,11 +51,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npx electron-builder --linux deb AppImage --publish never
+      - run: npx electron-builder --linux deb --publish never
       - name: Sicherheitsschalter (Fuses) im Paket prüfen
         run: npx @electron/fuses read --app dist/linux-unpacked/tuxlens | tee fuses.txt && grep -q "EnableCookieEncryption is Enabled" fuses.txt && grep -q "RunAsNode is Disabled" fuses.txt
       - name: Prüfsummen
-        run: cp THIRD-PARTY-NOTICES.md dist/ && cd dist && sha256sum *.deb *.AppImage THIRD-PARTY-NOTICES.md > SHA256SUMS
+        run: cp THIRD-PARTY-NOTICES.md dist/ && cd dist && sha256sum *.deb THIRD-PARTY-NOTICES.md > SHA256SUMS
       - uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ needs.check.outputs.version }}
@@ -63,7 +63,6 @@ jobs:
           name: Tuxlens ${{ needs.check.outputs.version }}
           files: |
             dist/*.deb
-            dist/*.AppImage
             dist/THIRD-PARTY-NOTICES.md
             dist/SHA256SUMS
           generate_release_notes: true

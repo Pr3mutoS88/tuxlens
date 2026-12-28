@@ -55,7 +55,7 @@ Danach Tuxlens öffnen, im Fenster bei Instagram anmelden und in Instagram unter
 
 Fingerprint des Signierschlüssels: `D9E5 DE68 011E A4A3 9EE8 DB08 9570 92A2 B53E A8F7`
 
-Einzelpakete (.deb, AppImage) gibt es unter [Releases](https://github.com/Pr3mutoS88/tuxlens/releases) –
+Einzelpakete (.deb) gibt es unter [Releases](https://github.com/Pr3mutoS88/tuxlens/releases) –
 so installiert gibt es keine automatischen Updates. Umstieg von **InstaDesk** (früherer Name): Tuxlens ersetzt
 es automatisch und übernimmt Anmeldung, Einstellungen und Autostart.
 
@@ -100,7 +100,7 @@ Voraussetzung: Node.js 22 oder neuer.
 npm install
 npm start
 npm test           # Tests: Filter, Ruhezeiten, Einstellungen, Datenschutz-Funktionen, Übernahme
-npm run build:deb  # .deb bauen (außerdem: build:appimage, build)
+npm run build:deb  # .deb bauen (außerdem: build)
 ```
 
 Releases, Paketquelle und Produktseite baut GitHub Actions automatisch – siehe [RELEASING.md](RELEASING.md).
@@ -137,7 +137,8 @@ flatpak/               Flatpak-Manifest, Desktop-Datei, Metainfo
 
 ## Urheberrecht
 
-Copyright © 2026 Maximilian Baumbach. Alle Rechte vorbehalten – siehe [COPYRIGHT](COPYRIGHT).
-Der Quellcode ist öffentlich einsehbar; Vervielfältigen, Verändern oder Weitergeben nur mit schriftlicher Erlaubnis.
+© 2026 Maximilian Baumbach · Alle Rechte vorbehalten – siehe [COPYRIGHT](COPYRIGHT).
+
+Eigentümer und Ersteller von Programm, Skripten, Produktseite und Grafiken ist Maximilian Baumbach. Das veröffentlichte Programm darf zum privaten Gebrauch genutzt werden. Der Quellcode ist zur Ansicht veröffentlicht; eine weitergehende Lizenz wird nicht erteilt. Vervielfältigung, Weitergabe oder Veränderung – auch auszugsweise – nur mit schriftlicher Zustimmung des Eigentümers.
 
 Für enthaltene Bausteine Dritter gelten deren eigene Lizenzen, siehe [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
