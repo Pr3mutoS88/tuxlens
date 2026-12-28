@@ -29,4 +29,5 @@ Keep an offline backup of the private key. If it is lost, every computer has to 
 
 ## Dependency updates
 
-`renovate.json` opens a pull request when a new Electron version is released.
+A weekly check prepares a pull request with new versions of Electron and the build tools. Merging a pull request
+with a new `version` publishes the release.
